@@ -102,6 +102,6 @@
     }
   },
   "dependencies": {
-    "@capgo/capacitor-native-surface": "^9.0.0"
+    "@capgo/capacitor-native-surface": "^9.1.0"
   }
 }
