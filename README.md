@@ -4,7 +4,7 @@
 <p align="center"><b>Liquid glass, metallic orbs, and your own GPU shaders, rendered natively with Metal and AGSL, inside a transparent HTML <code>&lt;canvas&gt;</code>.</b></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/Cap-go/capacitor-native-shader/main/assets/hero.png" alt="Liquid glass shader floating over a striped HTML background" width="720" /></p>
-<p align="center"><sub>Captured from the plugin's browser preview, drawn over a striped HTML background to show the transparency. On iOS and Android the same API renders natively.</sub></p>
+<p align="center"><sub>Browser preview over a striped page, to show the transparency. iOS and Android render it natively.</sub></p>
 
 Premium-looking UI needs real GPU shaders, and a WebView struggles to run them smoothly on phones. **Native Shader runs the shader in native code** (Metal on iOS, AGSL on Android 13+) and streams the result into a canvas element. You get five ready-made effects or compile your own shader at runtime.
 
