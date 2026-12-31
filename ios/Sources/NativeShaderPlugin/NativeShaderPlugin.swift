@@ -4,6 +4,9 @@ import CapgoNativeSurfaceCore
 #elseif canImport(CapgoCapacitorNativeSurface)
 import CapgoCapacitorNativeSurface
 #endif
+#if canImport(CapacitorNativeSurfacePlugin)
+import CapacitorNativeSurfacePlugin
+#endif
 import Foundation
 
 @objc(NativeShaderPlugin)
@@ -22,6 +25,8 @@ public class NativeShaderPlugin: CAPPlugin, CAPBridgedPlugin {
 
     override public func load() {
         super.load()
+        // Apps never install Native Surface: register its bridge when the app does not list it.
+        CapacitorNativeSurfacePlugin.ensureRegistered(on: bridge)
         NativeSurfaceRegistry.shared.registerProducer(type: "native-shader") {
             NativeShaderProducer()
         }

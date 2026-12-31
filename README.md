@@ -21,8 +21,8 @@ Premium-looking UI needs real GPU shaders, and a WebView struggles to run them s
 ## Try it in 30 seconds
 
 ```bash
-npm install @capgo/capacitor-native-shader @capgo/capacitor-native-surface
-npx cap sync
+bun add @capgo/capacitor-native-shader
+bunx cap sync
 ```
 
 ```ts
@@ -83,9 +83,11 @@ Capacitor 9 requires Node.js 24+, iOS 16+ (Xcode 27), and Android minSdk 26 / co
 ## Install
 
 ```bash
-npm install @capgo/capacitor-native-shader
-npx cap sync
+bun add @capgo/capacitor-native-shader
+bunx cap sync
 ```
+
+Native Surface comes with it: `cap sync` adds its native code on iOS and Android. Nothing else to install or configure, no Podfile edits.
 
 ## Quick Start
 
