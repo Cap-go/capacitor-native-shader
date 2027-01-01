@@ -89,7 +89,7 @@ public final class NativeShaderLibrary {
 }
 
 @objc public class NativeShader: NSObject {
-    public static let pluginVersion = "9.0.0"
+    public static let pluginVersion = "9.0.2"
 
     @objc public func getPluginVersion() -> String {
         return Self.pluginVersion
