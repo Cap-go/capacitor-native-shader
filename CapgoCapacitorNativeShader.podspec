@@ -13,7 +13,7 @@ Pod::Spec.new do |s|
   s.source_files = 'ios/Sources/**/*.{swift,h,m,c,cc,mm,cpp}'
   s.ios.deployment_target = '16.0'
   s.dependency 'Capacitor', '~> 9.0'
-  s.dependency 'CapgoCapacitorNativeSurface'
+  s.dependency 'CapgoCapacitorNativeSurface', '>= 9.1.0'
   s.frameworks = 'Metal', 'CoreVideo', 'QuartzCore'
   s.swift_version = '5.9'
 end

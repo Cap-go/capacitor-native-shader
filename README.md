@@ -87,7 +87,10 @@ bun add @capgo/capacitor-native-shader
 bunx cap sync
 ```
 
-Native Surface comes with it: `cap sync` adds its native code on iOS and Android. Nothing else to install or configure, no Podfile edits.
+Native Surface comes with it: with Swift Package Manager (the Capacitor 9 default) and on Android, `cap sync` adds its native code. Nothing else to install or configure.
+
+- **CocoaPods apps** also run `bun add @capgo/capacitor-native-surface`, because Native Surface is not on the CocoaPods trunk and Capacitor only writes Podfile entries for packages the app lists.
+- If your app lists `@capgo/capacitor-native-surface` itself, keep it at 9.1.0 or later (`cap sync` stops with a message otherwise).
 
 ## Quick Start
 
