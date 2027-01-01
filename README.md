@@ -1,5 +1,44 @@
 # @capgo/capacitor-native-shader
 
+<!-- native-surface-hero -->
+<p align="center"><b>Liquid glass, metallic orbs, and your own GPU shaders, rendered natively with Metal and AGSL, inside a transparent HTML <code>&lt;canvas&gt;</code>.</b></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/Cap-go/capacitor-native-shader/main/assets/hero.png" alt="Liquid glass shader floating over a striped HTML background" width="720" /></p>
+<p align="center"><sub>Browser preview over a striped page, to show the transparency. iOS and Android render it natively.</sub></p>
+
+Premium-looking UI needs real GPU shaders, and a WebView struggles to run them smoothly on phones. **Native Shader runs the shader in native code** (Metal on iOS, AGSL on Android 13+) and streams the result into a canvas element. You get five ready-made effects or compile your own shader at runtime.
+
+## Why it's special
+
+- **It is just a `<canvas>`.** Rounded corners, `z-index`, CSS transforms, scrolling, and HTML modals on top all work, because the native frames land in a normal DOM element. No native view floating over your WebView, no transparent-WebView hacks.
+- **Real transparency.** Frames carry an alpha channel, so content floats over your own HTML, gradients, and photos.
+- **Touch goes back to native.** Drag, tap, and pinch on the canvas are sent to the native renderer in real time.
+- **Runs in the browser too.** The same API has a WebGL / Canvas2D preview, so you can build and test the UI on desktop before opening Xcode or Android Studio.
+- **Five presets out of the box:** `liquid-glass`, `metallic-orb`, `aurora-fluid`, `plasma-mesh`, `frosted-refraction`.
+- **Live controls.** Change preset, speed, intensity, and tint while it runs, with no restart.
+- **Your own shaders.** Compile Metal (iOS), AGSL (Android 13+), or GLSL ES 3.00 (browser) at runtime with `compileShader()`.
+
+## Try it in 30 seconds
+
+```bash
+bun add @capgo/capacitor-native-shader
+bunx cap sync
+```
+
+```ts
+import { defineNativeShaderElement } from '@capgo/capacitor-native-shader';
+defineNativeShaderElement();
+```
+
+```html
+<native-shader-canvas preset="liquid-glass" alpha></native-shader-canvas>
+```
+
+[Documentation](https://capgo.app/docs/plugins/native-shader/) · [All Native Surface libraries](https://capgo.app/libraries/) · [Demo app with every library](https://github.com/Cap-go/capacitor-native-surface/tree/main/example-app)
+
+<p align="center"><sub>Part of the <b>Native Surface</b> family: <a href="https://github.com/Cap-go/capacitor-native-surface">surface</a> · <a href="https://github.com/Cap-go/capacitor-native-shader">shader</a> · <a href="https://github.com/Cap-go/capacitor-native-3d">3d</a> · <a href="https://github.com/Cap-go/capacitor-native-charts">charts</a> · <a href="https://github.com/Cap-go/capacitor-native-popup">popup</a> · <a href="https://github.com/Cap-go/capacitor-native-lottie">lottie</a> · <a href="https://capgo.app/libraries/">all libraries</a></sub></p>
+<!-- /native-surface-hero -->
+
 <a href="https://capgo.app/?ref=plugin_native_shader"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-native-shader" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
 <div align="center">
@@ -44,9 +83,11 @@ Capacitor 9 requires Node.js 24+, iOS 16+ (Xcode 27), and Android minSdk 26 / co
 ## Install
 
 ```bash
-npm install @capgo/capacitor-native-shader
-npx cap sync
+bun add @capgo/capacitor-native-shader
+bunx cap sync
 ```
+
+Native Surface comes with it: `cap sync` adds its native code on iOS and Android. Nothing else to install or configure.
 
 ## Quick Start
 

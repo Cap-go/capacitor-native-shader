@@ -2,6 +2,7 @@ package app.capgo.nativeshader
 
 import app.capgo.nativesurface.core.NativeSurfaceManager
 import app.capgo.nativesurface.core.NativeSurfaceRegistry
+import app.capgo.nativesurface.plugin.CapacitorNativeSurfacePlugin
 import com.getcapacitor.JSArray
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
@@ -16,6 +17,8 @@ class NativeShaderPlugin : Plugin() {
 
     override fun load() {
         super.load()
+        // Apps never install Native Surface: register its bridge when the app does not list it.
+        CapacitorNativeSurfacePlugin.ensureRegistered(bridge)
         NativeSurfaceRegistry.registerProducer("native-shader") {
             NativeShaderProducer()
         }
